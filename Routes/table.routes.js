@@ -38,22 +38,7 @@ router.get('/:table/:field/:operator/:value', tokenchecker, tableController.sele
    
 
 // ADD NEW RECORD TO A TABLE
-router.post('/:table', tokenchecker, (req, res) => {
-    let table = req.params.table;
-    let data = req.body;
-
-    let fields = Object.keys(data).join(', ');
-    let values = "'" + Object.values(data).join("', '") + "'";
-
-    db.query(`INSERT INTO ${table} (${fields}) VALUES (${values})`, (err, results) => {
-        if (err) {
-            return res.status(500).json({ error: 'Database query error: ' + err.message });
-        } else {
-            return res.status(201).json({ message: 'Record added successfully', id: results.insertId });
-        }
-    });
-
-});
+router.post('/:table', tokenchecker, tableController.insert);
 
 // UPDATE A SPECIFIC RECORD BY ID IN A TABLE
 router.patch('/:table/:id', tokenchecker, (req, res) => {

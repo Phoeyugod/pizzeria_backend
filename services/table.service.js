@@ -30,7 +30,7 @@ const insert = (table, data) => {
        let values = "'" + Object.values(data).join("', '") + "'";
        db.query(`INSERT INTO ${table} (${fields}) VALUES (${values})`, (err, results) => {
            if (err) return reject(err);
-           resolve(results);
+           resolve({ message: 'Record inserted successfully', id: results.insertId });
        });
    });
 };

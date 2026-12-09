@@ -66,7 +66,16 @@ const selectByOps = async (req, res) => {
     }
 }
 
-const insert = async (req, res) => {}
+const insert = async (req, res) => {
+    let table = req.params.table;
+    let data = req.body;
+    try {
+        const results = await tableService.insert(table, data);
+        return res.status(200).json(results);
+    } catch (err) {
+        return res.status(500).json({ error: 'Database query error: ' + err.message });
+    }
+}
 
 const updateById = async (req, res) => {}
 
