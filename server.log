@@ -218,3 +218,29 @@
 [2026-11-04 10:15] info: DB query successful: SELECT * FROM steps WHERE ID = ? -> 0 record(s) sent (1 ms)
 [2026-11-04 10:15] error: DB query error: ER_BAD_FIELD_ERROR: Unknown column 'userID' in 'where clause'
 [2026-11-04 10:15] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (1 ms)
+[2026-12-09 09:53] info: DB query successful: SELECT * FROM users WHERE email = ? -> 1 record(s) sent (18 ms)
+[2026-12-09 09:53] info: DB query successful: SELECT * FROM users WHERE email = ? AND passwd = ? -> 1 record(s) sent (1 ms)
+[2026-12-09 09:53] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (4 ms)
+[2026-12-09 10:08] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (14 ms)
+[2026-12-09 10:09] info: DB query successful: SELECT * FROM steps WHERE step_count > ? -> 5 record(s) sent (3 ms)
+[2026-12-09 10:10] info: DB query successful: SELECT * FROM steps WHERE step_count > ? -> 5 record(s) sent (1 ms)
+[2026-12-09 10:10] info: DB query successful: SELECT * FROM steps WHERE step_count > ? -> 8 record(s) sent (3 ms)
+[2026-12-09 10:10] error: DB query error: ER_BAD_FIELD_ERROR: Unknown column 'userID' in 'where clause'
+[2026-12-09 10:11] error: DB query error: ER_BAD_FIELD_ERROR: Unknown column 'userID' in 'where clause'
+[2026-12-09 10:14] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (12 ms)
+[2026-12-09 10:14] info: DB query successful: SELECT * FROM users WHERE email = ? AND passwd = ? -> 1 record(s) sent (2 ms)
+[2026-12-09 10:14] info: DB query successful: SELECT * FROM users -> 8 record(s) sent (1 ms)
+[2026-12-09 10:14] info: DB query successful: SELECT * FROM steps WHERE ID = ? -> 0 record(s) sent (0 ms)
+[2026-12-09 10:14] error: DB query error: ER_BAD_FIELD_ERROR: Unknown column 'userID' in 'where clause'
+[2026-12-09 10:14] info: DB query successful: SELECT * FROM users -> 8 record(s) sent (1 ms)
+[2026-12-09 10:22] info: DB query successful: SELECT * FROM steps WHERE step_count > ? -> 8 record(s) sent (14 ms)
+[2026-12-09 10:22] info: DB query successful: SELECT * FROM users WHERE email = ? AND passwd = ? -> 1 record(s) sent (1 ms)
+[2026-12-09 10:24] info: DB query successful: SELECT * FROM steps WHERE ID = ? -> 0 record(s) sent (13 ms)
+[2026-12-09 10:24] info: DB query successful: SELECT * FROM steps WHERE step_count > ? -> 8 record(s) sent (1 ms)
+[2026-12-09 10:28] info: DB query successful: SELECT * FROM users WHERE email = ? -> 1 record(s) sent (13 ms)
+[2026-12-09 10:28] info: DB query successful: SELECT * FROM users WHERE email = ? AND passwd = ? -> 1 record(s) sent (2 ms)
+[2026-12-09 10:30] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (12 ms)
+[2026-12-09 10:30] info: DB query successful: SELECT * FROM steps -> 8 record(s) sent (2 ms)
+[2026-12-09 10:30] info: DB query successful: SELECT * FROM steps
+            WHERE ID = ? -> 0 record(s) sent (1 ms)
+[2026-12-09 10:30] error: DB query error: ER_BAD_FIELD_ERROR: Unknown column 'userID' in 'where clause'

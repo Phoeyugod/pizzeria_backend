@@ -1,8 +1,13 @@
+
 @host = http://localhost
 @port = 4440
-@server =  {{host}}:{{port}}
+@server = {{host}}:{{port}}
 
 @token = {{login.response.body.token}}
+
+###############################################################################
+# 1. REGISZTRÁCIÓ
+###############################################################################
 
 # @name register
 POST {{server}}/auth/register
@@ -15,82 +20,155 @@ Content-Type: application/json
     "confirm": "TitkosJelszo123!",
     "role": "user"
 }
-### Login 
+
+###############################################################################
+# 2. BEJELENTKEZÉS
+###############################################################################
 
 # @name login
 POST {{server}}/auth/login
 Content-Type: application/json
 
-
 {
     "email": "tesztelek4@gmail.com",
     "passwd": "TitkosJelszo123!"
 }
-### SELECT ALL RECORDS FROM A TABLE
+
+###############################################################################
+# 3. PUBLIC ENDPOINTS
+###############################################################################
+
+### 3.1 Összes nyilvános rekord lekérése
+GET {{server}}/public/categories
+Content-Type: application/json
+
+### 3.2 Nyilvános rekord lekérése ID alapján
+GET {{server}}/public/categories/1
+Content-Type: application/json
+
+### 3.3 Nyilvános rekord keresése mező alapján
+GET {{server}}/public/categories/name/Élelmiszer
+Content-Type: application/json
+
+### 3.4 Nyilvános rekord keresése operátorral
+GET {{server}}/public/categories/id/gt/1
+Content-Type: application/json
+
+###############################################################################
+# 4. PRIVATE ENDPOINTS - LEKÉRDEZÉSEK
+###############################################################################
+
+### 4.1 Összes rekord lekérése
 GET {{server}}/steps
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
-### SELECT A SPECIFIC RECORD BY ID FROM A TABLE
+### 4.2 Rekord lekérése ID alapján
 GET {{server}}/steps/3
 Content-Type: application/json
 Authorization: Bearer {{token}}
-### SELECT RECORDS FROM A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE
+
+### 4.3 Rekordok lekérése mező alapján
 GET {{server}}/steps/userID/3
 Content-Type: application/json
 Authorization: Bearer {{token}}
-### SELECT RECORDS FROM A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE WITH AN OPERATOR
-GET {{server}}/steps/step_count/gt/5000
+
+### 4.4 Rekordok lekérése operátorral (nagyobb mint)
+GET {{server}}/steps/step_count/gt/3000
 Content-Type: application/json
 Authorization: Bearer {{token}}
-### ADD NEW RECORD TO A TABLE
+
+### 4.5 Rekordok lekérése operátorral (egyenlő)
+GET {{server}}/steps/step_count/eq/6000
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### 4.6 Rekordok lekérése LIKE operátorral
+GET {{server}}/steps/date/lk/2026
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###############################################################################
+# 5. INSERT - ÚJ REKORD HOZZÁADÁSA
+###############################################################################
+
+# @name createStep
 POST {{server}}/steps
 Content-Type: application/json
 Authorization: Bearer {{token}}
+
 {
     "userID": 3,
     "step_count": 6000,
     "date": "2026-10-12"
 }
 
-### UPDATE A SPECIFIC RECORD BY ID IN A TABLE
+###############################################################################
+# 6. UPDATE - REKORD MÓDOSÍTÁSA ID ALAPJÁN
+###############################################################################
+
 PATCH {{server}}/steps/3
 Content-Type: application/json
 Authorization: Bearer {{token}}
+
 {
     "step_count": 2500,
     "date": "2026-10-11"
 }
 
-### UPDATE RECORDS IN A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE
-PATCH {{server}}/steps/userID/eq/3
-Content-Type: application/json  
+###############################################################################
+# 7. UPDATE - MÓDOSÍTÁS MEZŐ ÉS ÉRTÉK ALAPJÁN
+###############################################################################
+
+PATCH {{server}}/steps/userID/3
+Content-Type: application/json
 Authorization: Bearer {{token}}
+
 {
     "step_count": 3000
 }
 
-### UPDATE RECORDS IN A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE WITH AN OPERATOR
-PATCH {{server}}/steps/step_count/lt/3000
-Content-Type: application/json  
+###############################################################################
+# 8. UPDATE - MÓDOSÍTÁS OPERÁTORRAL
+###############################################################################
+
+PATCH {{server}}/steps/step_count/eq/3000
+Content-Type: application/json
 Authorization: Bearer {{token}}
+
 {
     "step_count": 9999
 }
 
-### DELETE ALL RECORDS FROM A TABLE
-DELETE {{server}}/steps
-Content-Type: application/json
-Authorization: Bearer {{token}}
-### DELETE A SPECIFIC RECORD BY ID FROM A TABLE
+###############################################################################
+# 9. DELETE - REKORD TÖRLÉSE ID ALAPJÁN
+###############################################################################
+
 DELETE {{server}}/steps/3
 Content-Type: application/json
 Authorization: Bearer {{token}}
-### DELETE RECORDS FROM A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE
-DELETE {{server}}/steps/userID/3
+
+###############################################################################
+# 10. DELETE - REKORDOK TÖRLÉSE MEZŐ ALAPJÁN
+###############################################################################
+
+DELETE {{server}}/steps/step_count/6000
 Content-Type: application/json
 Authorization: Bearer {{token}}
-### DELETE RECORDS FROM A TABLE WHERE A SPECIFIC FIELD MATCHES A VALUE WITH AN OPERATOR
-DELETE {{server}}/steps/step_count/lt/3000
+
+###############################################################################
+# 11. DELETE - REKORDOK TÖRLÉSE OPERÁTORRAL
+###############################################################################
+
+DELETE {{server}}/steps/step_count/eq/9999
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###############################################################################
+# 12. DELETE ALL - TELJES TÁBLA TÖRLÉSE
+# FIGYELEM: ADMIN JOGOSULTSÁG SZÜKSÉGES!
+###############################################################################
+
+DELETE {{server}}/steps
 Content-Type: application/json
 Authorization: Bearer {{token}}

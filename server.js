@@ -2,10 +2,10 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
-const tableRoutes = require('./modules/table_ops');
-const emailRoutes = require('./modules/email_ops');
-const fileRoutes = require('./modules/file_ops');
-const authRoutes = require('./modules/auth_ops');
+const tableRoutes = require('./Routes/table.routes');
+const emailRoutes = require('./Routes/email.routes');
+const fileRoutes = require('./Routes/file.routes');
+const authRoutes = require('./Routes/auth.routes');
 
 const app = express();
 
